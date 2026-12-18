@@ -953,3 +953,9 @@
     font-size: clamp(43px, 11vw, 65px);
   }
 }
+.brandLogo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}

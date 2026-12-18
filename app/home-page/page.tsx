@@ -9,7 +9,11 @@ export default function HomePage() {
       {/* NAVIGATION */}
       <header className={styles.header}>
         <Link href="/" className={styles.logo}>
-          <span className={styles.logoMark}>HF</span>
+                  <img
+  src="/hardcore-fitness-logo.png"
+  alt="Hardcore Fitness Logo"
+  className={styles.brandLogo}
+/>
           <span>
             HARDCORE
             <strong>FITNESS</strong>
