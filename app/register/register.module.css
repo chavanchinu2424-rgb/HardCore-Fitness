@@ -1,0 +1,284 @@
+
+.cardWrapper {
+  width: 100%;
+  max-width: 1100px !important;
+  margin: 30px auto;
+  z-index: 3;
+}
+
+.registerCard {
+  width: 100%;
+  padding: 38px 36px !important;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: #252525;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.formSection {
+  width: 100%;
+  padding: 25px 28px;
+  border: 1px solid #292929;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.formSection h2 {
+  margin: 0 0 24px;
+  color: #202020;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field label,
+.memberIdBox label {
+  color: #555b64;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0 17px;
+  border: 1px solid #d2d5da;
+  border-radius: 17px;
+  outline: none;
+  background: #fff;
+  color: #252525;
+  font-family: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.field input::placeholder {
+  color: #999da3;
+}
+
+.field input[readonly] {
+  background: #f1f2f4;
+  color: #555;
+  cursor: default;
+}
+
+.field input[type="file"] {
+  height: auto;
+  min-height: 58px;
+  padding: 15px;
+  font-size: 13px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.memberIdBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+  padding: 17px 20px;
+  border: 1px dashed #dc2626;
+  border-radius: 14px;
+  background: #fff7f7;
+}
+
+.memberIdBox div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.memberIdBox strong {
+  color: #b91c1c;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.memberIdBox > span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.photoName {
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.enquiryCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #414141;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.enquiryCheck input {
+  width: 17px;
+  height: 17px;
+  accent-color: #dc2626;
+}
+
+.message {
+  padding: 14px 17px;
+  border: 1px solid #e6b7b7;
+  border-radius: 12px;
+  background: #fff2f2;
+  color: #a51d1d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #b91c1c, #ef2929);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(185, 28, 28, 0.25);
+}
+
+.bottomText {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 25px;
+  color: #555;
+  font-size: 14px;
+}
+
+.bottomText a {
+  color: #c21f1f;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bottomText a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .cardWrapper {
+    max-width: 95% !important;
+  }
+
+  .registerCard {
+    padding: 28px 22px !important;
+  }
+
+  .fieldGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .cardWrapper {
+    max-width: 100% !important;
+    margin: 15px auto;
+  }
+
+  .registerCard {
+    padding: 22px 13px !important;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .formSection {
+    padding: 19px 14px;
+    border-radius: 17px;
+  }
+
+  .formSection h2 {
+    font-size: 14px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .field input,
+  .field select {
+    height: 53px;
+    font-size: 15px;
+  }
+
+  .memberIdBox {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.homeLink {
+  display: inline-block;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 18px;
+  transition: color 0.2s ease;
+}
+
+.homeLink:hover {
+  color: #991b1b;
+  text-decoration: underline;
+}
+.brandLogo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}

@@ -1,0 +1,955 @@
+
+.homePage {
+  --red: #dc2626;
+  --dark-red: #b91c1c;
+  --black: #090909;
+  --panel: #151515;
+  --white: #ffffff;
+  --muted: #a3a3a3;
+
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.homePage * {
+  box-sizing: border-box;
+}
+
+.homePage a {
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+  width: 100%;
+  min-height: 82px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: rgba(8, 8, 8, 0.97);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.logo strong {
+  display: block;
+  color: var(--red);
+}
+
+.logoMark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  font-size: 17px;
+  font-weight: 900;
+  transform: skew(-7deg);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav a,
+.footer div a {
+  color: #dedede;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.nav a:hover,
+.footer div a:hover {
+  color: var(--red);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loginButton,
+.joinButton {
+  padding: 12px 19px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.loginButton {
+  color: white;
+  border: 1px solid #555;
+}
+
+.joinButton,
+.primaryButton {
+  color: white;
+  background: var(--red);
+  transition: 0.25s;
+}
+
+.joinButton:hover,
+.primaryButton:hover {
+  background: var(--dark-red);
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 90px 10%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.62), rgba(0,0,0,0.2)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85")
+    center 45% / cover no-repeat;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.4), transparent);
+}
+
+.heroContent {
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.98;
+  font-weight: 1000;
+  letter-spacing: -3px;
+  margin: 0 0 25px;
+}
+
+.hero h1 span,
+.sectionHeading h2 span,
+.aboutContent h3,
+.facilityContent h2 span,
+.membership h2 span,
+.contact h2 span {
+  color: var(--red);
+}
+
+.heroDescription {
+  color: #d0d0d0;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 23px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.secondaryButton {
+  border: 1px solid rgba(255,255,255,0.5);
+  color: white;
+  transition: 0.2s;
+}
+
+.secondaryButton:hover {
+  background: white;
+  color: black;
+}
+
+.heroTagline {
+  margin-top: 65px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.heroTagline span {
+  width: 30px;
+  height: 3px;
+  background: var(--red);
+}
+
+/* COMMON SECTION */
+
+.about,
+.programs,
+.whyUs,
+.contact {
+  padding: 100px 9%;
+}
+
+.sectionHeading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 55px;
+}
+
+.sectionHeading h2,
+.contact h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  font-weight: 950;
+  margin: 0 0 17px;
+}
+
+.sectionHeading > p:last-child,
+.contact > div > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about {
+  background: #101010;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.aboutImage {
+  min-height: 420px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,0.15), transparent),
+    url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85")
+    center / cover no-repeat;
+  border-bottom: 5px solid var(--red);
+}
+
+.aboutContent {
+  max-width: 520px;
+}
+
+.redLabel {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.aboutContent h3 {
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.aboutContent > p:not(.redLabel) {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.textLink {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--red);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* PROGRAMS */
+
+.programs {
+  background: var(--black);
+}
+
+.programGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.programCard {
+  background: var(--panel);
+  border: 1px solid #292929;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.programCard:hover {
+  transform: translateY(-7px);
+  border-color: var(--red);
+}
+
+.programImage {
+  height: 240px;
+  background-size: cover;
+  background-position: center;
+}
+
+.strengthImage {
+  background-image: url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85");
+}
+
+.weightImage {
+  background-image: url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85");
+}
+
+.personalImage {
+  background-image: url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=85");
+}
+
+.programInfo {
+  padding: 27px;
+}
+
+.programInfo span,
+.benefit span {
+  color: var(--red);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.programInfo h3 {
+  font-size: 18px;
+  margin: 13px 0;
+}
+
+.programInfo p,
+.benefit p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* FACILITIES */
+
+.facilities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+  background: #151515;
+}
+
+.facilityContent {
+  padding: 90px 12%;
+  align-self: center;
+}
+
+.facilityContent h2 {
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.12;
+  margin: 15px 0;
+}
+
+.facilityContent > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.facilityImage {
+  min-height: 500px;
+  background:
+    linear-gradient(90deg, #151515 0%, transparent 30%),
+    url("https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1200&q=85")
+    center / cover no-repeat;
+}
+
+/* BENEFITS */
+
+.whyUs {
+  background: #0c0c0c;
+}
+
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.benefit {
+  padding: 28px 22px;
+  background: #151515;
+  border-bottom: 3px solid #303030;
+  transition: 0.25s;
+}
+
+.benefit:hover {
+  border-color: var(--red);
+  transform: translateY(-5px);
+}
+
+.benefit h3 {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 20px 0 10px;
+}
+
+/* MEMBERSHIP CTA */
+
+.membership {
+  padding: 100px 20px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85")
+    center / cover no-repeat;
+}
+
+.membership h2 {
+  font-size: clamp(35px, 5vw, 58px);
+  margin: 15px 0;
+}
+
+.membership > p:not(.eyebrow) {
+  color: #c0c0c0;
+  margin: 15px auto 30px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  background: #141414;
+  align-items: center;
+}
+
+.contactDetails {
+  padding: 30px;
+  background: #1c1c1c;
+  border-left: 4px solid var(--red);
+}
+
+.contactDetails h3 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.contactDetails p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 30px 8%;
+  background: #050505;
+  border-top: 1px solid #292929;
+}
+
+.footerLogo {
+  color: white;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.footerLogo span {
+  color: var(--red);
+}
+
+.footer p {
+  color: #888;
+  font-size: 12px;
+}
+
+.footer div {
+  display: flex;
+  gap: 20px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .header {
+    padding: 15px 4%;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 11px;
+  }
+
+  .about,
+  .programs,
+  .whyUs,
+  .contact {
+    padding: 75px 5%;
+  }
+
+  .benefitGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .header {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 0 5px;
+    gap: 22px;
+  }
+
+  .navActions {
+    gap: 7px;
+  }
+
+  .loginButton,
+  .joinButton {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 580px;
+    padding: 75px 7%;
+    background-position: 60% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .heroDescription {
+    font-size: 14px;
+  }
+
+  .heroTagline {
+    margin-top: 45px;
+  }
+
+  .about,
+  .programs,
+  .whyUs,
+  .contact {
+    padding: 65px 6%;
+  }
+
+  .aboutGrid,
+  .facilities,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutGrid {
+    gap: 35px;
+  }
+
+  .aboutImage {
+    min-height: 300px;
+  }
+
+  .programGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .programImage {
+    height: 260px;
+  }
+
+  .facilityContent {
+    padding: 65px 7%;
+  }
+
+  .facilityImage {
+    min-height: 300px;
+  }
+
+  .benefitGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .membership {
+    padding: 75px 7%;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 5%;
+  }
+
+  .footer div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .navActions {
+    width: 100%;
+  }
+
+  .navActions a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .heroButtons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ==========================================
+   HARDCORE FITNESS - HOMEPAGE VISUAL FIX
+   ========================================== */
+
+/* HEADER */
+.homePage .header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  min-height: 90px;
+}
+
+/* LOGO */
+.homePage .logo {
+  color: #171717 !important;
+  font-weight: 950;
+}
+
+.homePage .logo strong {
+  color: #dc2626 !important;
+}
+
+/* NAVIGATION */
+.homePage .nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.homePage .nav a {
+  color: #222222 !important;
+  font-size: 14px;
+  font-weight: 750;
+  opacity: 1 !important;
+  transition: color 0.25s ease;
+}
+
+.homePage .nav a:hover {
+  color: #dc2626 !important;
+}
+
+/* HEADER BUTTONS */
+.homePage .loginButton {
+  color: #171717 !important;
+  background: #ffffff !important;
+  border: 1px solid #222222 !important;
+  transition: 0.25s ease;
+}
+
+.homePage .loginButton:hover {
+  color: #ffffff !important;
+  background: #171717 !important;
+}
+
+.homePage .joinButton {
+  color: #ffffff !important;
+  background: #dc2626 !important;
+  border: 1px solid #dc2626 !important;
+}
+
+.homePage .joinButton:hover {
+  background: #b91c1c !important;
+}
+
+/* HERO BACKGROUND */
+.homePage .hero {
+  position: relative;
+  isolation: isolate;
+  background-position: center center;
+  background-size: cover;
+  min-height: 690px;
+}
+
+.homePage .heroOverlay {
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.94) 0%,
+      rgba(0, 0, 0, 0.78) 48%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+/* HERO CONTENT */
+.homePage .heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+.homePage .hero h1 {
+  color: #ffffff !important;
+  font-weight: 950;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+.homePage .hero h1 span {
+  color: #ef2929 !important;
+}
+
+.homePage .hero .eyebrow {
+  color: #ff3838 !important;
+}
+
+.homePage .heroDescription {
+  color: #f2f2f2 !important;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  max-width: 570px;
+}
+
+.homePage .heroTagline {
+  color: #ffffff !important;
+}
+
+/* HERO BUTTONS */
+.homePage .primaryButton {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #dc2626;
+  box-shadow: 0 5px 18px rgba(220, 38, 38, 0.2);
+}
+
+.homePage .primaryButton:hover {
+  background: #b91c1c !important;
+  border-color: #b91c1c;
+}
+
+.homePage .secondaryButton {
+  color: #ffffff !important;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.homePage .secondaryButton:hover {
+  color: #111111 !important;
+  background: #ffffff;
+}
+
+/* SECTION HEADINGS */
+.homePage .sectionHeading h2,
+.homePage .contact h2 {
+  color: #ffffff !important;
+}
+
+.homePage .sectionHeading h2 span,
+.homePage .contact h2 span {
+  color: #ef2929 !important;
+}
+
+.homePage .sectionHeading > p:last-child {
+  color: #c4c4c4 !important;
+}
+
+/* ABOUT SECTION */
+.homePage .aboutContent h3 {
+  color: #ffffff !important;
+}
+
+.homePage .aboutContent h3 br + * {
+  color: #dc2626;
+}
+
+.homePage .aboutContent > p:not(.redLabel) {
+  color: #c4c4c4 !important;
+}
+
+.homePage .redLabel,
+.homePage .textLink {
+  color: #ef2929 !important;
+}
+
+/* PROGRAM CARDS */
+.homePage .programCard {
+  background: #171717 !important;
+  border: 1px solid #303030;
+}
+
+.homePage .programInfo h3 {
+  color: #ffffff !important;
+}
+
+.homePage .programInfo p {
+  color: #c4c4c4 !important;
+}
+
+/* FACILITIES */
+.homePage .facilityContent h2 {
+  color: #ffffff !important;
+}
+
+.homePage .facilityContent h2 span {
+  color: #ef2929 !important;
+}
+
+.homePage .facilityContent > p:not(.eyebrow) {
+  color: #c4c4c4 !important;
+}
+
+/* BENEFITS */
+.homePage .benefit {
+  background: #171717 !important;
+  border-bottom-color: #333333;
+}
+
+.homePage .benefit h3 {
+  color: #ffffff !important;
+}
+
+.homePage .benefit p {
+  color: #c4c4c4 !important;
+}
+
+/* MEMBERSHIP CTA */
+.homePage .membership h2 {
+  color: #ffffff !important;
+}
+
+.homePage .membership h2 span {
+  color: #ef2929 !important;
+}
+
+.homePage .membership > p:not(.eyebrow) {
+  color: #eeeeee !important;
+}
+
+/* CONTACT */
+.homePage .contact {
+  background: #141414 !important;
+}
+
+.homePage .contactDetails {
+  background: #202020 !important;
+}
+
+.homePage .contactDetails h3 {
+  color: #ffffff !important;
+}
+
+.homePage .contactDetails p {
+  color: #d0d0d0 !important;
+}
+
+/* FOOTER */
+.homePage .footer {
+  background: #050505 !important;
+}
+
+.homePage .footerLogo {
+  color: #ffffff !important;
+}
+
+.homePage .footerLogo span {
+  color: #ef2929 !important;
+}
+
+.homePage .footer p {
+  color: #b5b5b5 !important;
+}
+
+.homePage .footer div a {
+  color: #eeeeee !important;
+}
+
+/* MOBILE HEADER */
+@media (max-width: 700px) {
+  .homePage .header {
+    background: #ffffff !important;
+  }
+
+  .homePage .nav {
+    background: #ffffff !important;
+  }
+
+  .homePage .nav a {
+    color: #222222 !important;
+  }
+
+  .homePage .hero {
+    min-height: 600px;
+    background-position: 60% center;
+  }
+
+  .homePage .hero h1 {
+    font-size: clamp(43px, 11vw, 65px);
+  }
+}

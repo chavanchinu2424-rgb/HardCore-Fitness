@@ -1,0 +1,693 @@
+
+/* =========================================
+   HARDCORE FITNESS - LOGIN PAGE
+   Independent styling using CSS Modules
+========================================= */
+
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #090909;
+  font-family: Arial, Helvetica, sans-serif;
+  isolation: isolate;
+  padding: 110px 20px 55px;
+  box-sizing: border-box;
+}
+
+/* Background images: bottom layer */
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backgroundImage {
+  background-size: cover;
+  background-position: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.imageOne {
+  background-image: url("/images/login/gym-1.jpg");
+}
+
+.imageTwo {
+  background-image: url("/images/login/gym-2.jpg");
+}
+
+.imageThree {
+  background-image: url("/images/login/gym-3.jpg");
+}
+
+.imageFour {
+  background-image: url("/images/login/gym-4.png");
+}
+
+/* Dark overlay */
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.62);
+  pointer-events: none;
+}
+
+/* Red accents */
+.redAccentOne {
+  position: absolute;
+  z-index: 2;
+  top: -20%;
+  left: 40%;
+  width: 130px;
+  height: 145%;
+  transform: rotate(33deg);
+  background: linear-gradient(
+    180deg,
+    rgba(220, 38, 38, 0.45),
+    rgba(127, 29, 29, 0.12),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.redAccentTwo {
+  position: absolute;
+  z-index: 2;
+  left: -5%;
+  bottom: 30%;
+  width: 110%;
+  height: 9px;
+  transform: rotate(-5deg);
+  background: #dc2626;
+  opacity: 0.85;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  pointer-events: none;
+}
+
+
+/* HEADER */
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.brandIcon {
+  font-size: 43px;
+  line-height: 1;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1.05;
+}
+
+.brandText strong {
+  color: #dc2626;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tagline i {
+  width: 9px;
+  height: 9px;
+  background: #dc2626;
+  border-radius: 50%;
+}
+
+/* CENTRAL CARD */
+
+.cardWrapper {
+  width: 100%;
+  max-width: 610px;
+  z-index: 3;
+  animation: cardAppear 0.7s ease-out;
+}
+
+.authCard {
+  width: 100%;
+  padding: 36px 44px 30px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+  color: #202020;
+}
+
+/* CARD HEADING */
+
+.cardHeading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.cardHeading h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+
+.cardHeading h1 span {
+  color: #c5161d;
+}
+
+.subtitle {
+  margin-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.subtitle p {
+  font-size: 17px;
+  font-weight: 600;
+  color: #444;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.subtitle span {
+  height: 1px;
+  background: #dedede;
+  flex: 1;
+}
+
+/* LOGIN AND REGISTER TABS */
+
+.tabs {
+  width: 100%;
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f0f0f2;
+  margin-bottom: 26px;
+  gap: 4px;
+}
+
+.tabs button {
+  flex: 1;
+  height: 51px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.activeTab {
+  background: linear-gradient(135deg, #d71920, #a90f15);
+  color: white;
+  box-shadow: 0 5px 15px rgba(190, 20, 30, 0.2);
+}
+
+.inactiveTab {
+  color: #383838;
+  background: transparent;
+}
+
+.inactiveTab:hover {
+  background: #e6e6e8;
+}
+
+.tabs button span {
+  font-size: 20px;
+}
+
+/* FORM */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #dedfe5;
+  border-radius: 11px;
+  background: white;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  box-sizing: border-box;
+}
+
+.inputGroup:focus-within {
+  border-color: #c5161d;
+  box-shadow: 0 0 0 3px rgba(197, 22, 29, 0.08);
+}
+
+.inputGroup input {
+  height: 100%;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #222;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.inputGroup input::placeholder {
+  color: #777d8c;
+}
+
+.inputIcon {
+  padding-left: 16px;
+  font-size: 19px;
+  flex-shrink: 0;
+  color: #3c3c3c;
+}
+
+.passwordToggle {
+  border: none;
+  background: transparent;
+  padding: 10px 13px;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.passwordToggle:hover {
+  color: #c5161d;
+}
+
+/* REMEMBER AND FORGOT PASSWORD */
+
+.formOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3px 0 7px;
+  gap: 10px;
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+}
+
+.rememberMe input {
+  width: 17px;
+  height: 17px;
+  accent-color: #c5161d;
+  cursor: pointer;
+}
+
+.forgotPassword {
+  border: none;
+  background: transparent;
+  color: #bd151b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.forgotPassword:hover {
+  text-decoration: underline;
+}
+
+/* STATUS MESSAGE */
+
+.message {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #fff1f1;
+  border: 1px solid #f4c6c6;
+  color: #a31319;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* MAIN SUBMIT BUTTON */
+
+.submitButton {
+  width: 100%;
+  height: 52px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d71920, #a90f15);
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(180, 15, 25, 0.2);
+  transition: all 0.3s ease;
+}
+
+.submitButton span {
+  margin-right: 10px;
+  font-size: 19px;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(180, 15, 25, 0.3);
+  background: linear-gradient(135deg, #e02028, #bb1119);
+}
+
+.submitButton:active {
+  transform: scale(0.99);
+}
+
+/* OR DIVIDER */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0 16px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: #dedede;
+}
+
+.divider p {
+  font-size: 13px;
+  font-weight: 700;
+  color: #777;
+  margin: 0;
+}
+
+/* SOCIAL BUTTONS */
+
+.socialButtons {
+  display: flex;
+  gap: 12px;
+}
+
+.socialButtons button {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #dedfe5;
+  border-radius: 11px;
+  background: white;
+  color: #292929;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.socialButtons button:hover {
+  border-color: #c5161d;
+  background: #fff8f8;
+}
+
+.googleIcon {
+  font-size: 21px;
+  font-weight: 900;
+  color: #4285f4;
+}
+
+.facebookIcon {
+  width: 21px;
+  height: 21px;
+  background: #1877f2;
+  border-radius: 50%;
+  color: white;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BOTTOM LINK */
+
+.bottomText {
+  text-align: center;
+  margin-top: 25px;
+  color: #444;
+  font-size: 13px;
+}
+
+.bottomText button {
+  border: none;
+  background: transparent;
+  color: #bd151b;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.bottomText button:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.footer {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  z-index: 3;
+}
+
+/* ANIMATION */
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 115px 18px 55px;
+  }
+
+  .header {
+    padding: 22px 25px;
+  }
+
+  .brandText {
+    font-size: 21px;
+  }
+
+  .brandIcon {
+    font-size: 34px;
+  }
+
+  .tagline {
+    font-size: 11px;
+    gap: 10px;
+    letter-spacing: 1px;
+  }
+
+  .cardWrapper {
+    max-width: 520px;
+  }
+
+  .authCard {
+    padding: 32px 30px 27px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .page {
+    padding: 95px 12px 45px;
+  }
+
+  .header {
+    padding: 17px 15px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brandIcon {
+    font-size: 27px;
+  }
+
+  .brandText {
+    font-size: 16px;
+  }
+
+  .tagline {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .tagline i {
+    width: 5px;
+    height: 5px;
+  }
+
+  .authCard {
+    padding: 27px 19px 24px;
+    border-radius: 15px;
+  }
+
+  .cardHeading {
+    margin-bottom: 24px;
+  }
+
+  .cardHeading h1 {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    gap: 7px;
+  }
+
+  .subtitle p {
+    font-size: 13px;
+  }
+
+  .tabs button {
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .inputGroup {
+    height: 49px;
+  }
+
+  .inputGroup input {
+    font-size: 14px;
+  }
+
+  .socialButtons {
+    flex-direction: column;
+  }
+
+  .socialButtons button {
+    min-height: 44px;
+  }
+
+  .redAccentOne {
+    width: 65px;
+    left: 30%;
+  }
+
+  .footer {
+    font-size: 10px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .tagline {
+    display: none;
+  }
+
+  .cardHeading h1 {
+    font-size: 26px;
+  }
+
+  .authCard {
+    padding: 23px 14px;
+  }
+
+  .formOptions {
+    flex-wrap: wrap;
+  }
+}
+.homeLink {
+  display: inline-block;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 18px;
+  transition: color 0.2s ease;
+}
+
+.homeLink:hover {
+  color: #991b1b;
+  text-decoration: underline;
+}
+.brandLogo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}

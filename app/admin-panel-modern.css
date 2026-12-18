@@ -1,0 +1,899 @@
+
+/* ============================================================
+   HARDCORE FITNESS MANAGEMENT SUITE
+   PREMIUM FITEXO-INSPIRED THEME
+   ============================================================
+   Visual styling only.
+   Preserves existing logo, background image, React logic,
+   Firebase connections, form handlers, and existing elements.
+   ============================================================ */
+
+
+/* 1. THEME VARIABLES */
+
+:root {
+  --hf-accent: #e50914;
+  --hf-accent-dark: #b80710;
+  --hf-accent-hover: #c9000b;
+  --hf-accent-soft: #fff0f1;
+  --hf-accent-glow: rgba(229, 9, 20, 0.16);
+
+  --hf-ink: #171717;
+  --hf-ink-soft: #262626;
+  --hf-sidebar: #17191e;
+  --hf-sidebar-hover: #292c33;
+
+  --hf-text: #20242c;
+  --hf-text-secondary: #626975;
+  --hf-muted: #858b96;
+
+  --hf-page: #f4f6f9;
+  --hf-panel: #ffffff;
+  --hf-panel-soft: #f8fafc;
+
+  --hf-border: #e2e7ef;
+  --hf-border-strong: #cfd7e4;
+
+  --hf-radius-sm: 9px;
+  --hf-radius-md: 13px;
+  --hf-radius-lg: 18px;
+  --hf-radius-xl: 22px;
+
+  --hf-shadow-sm: 0 2px 8px rgba(20, 30, 50, 0.035);
+  --hf-shadow-md: 0 7px 22px rgba(20, 30, 50, 0.055);
+  --hf-shadow-lg: 0 15px 38px rgba(20, 30, 50, 0.085);
+  --hf-shadow-red: 0 8px 20px rgba(229, 9, 20, 0.19);
+
+  --hf-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --hf-speed: 220ms;
+}
+
+
+/* 2. GLOBAL FOUNDATION */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color: var(--hf-text);
+}
+
+/* Do not replace the existing body background image. */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd2dc transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--hf-speed) var(--hf-ease),
+    background-color var(--hf-speed) var(--hf-ease),
+    border-color var(--hf-speed) var(--hf-ease),
+    box-shadow var(--hf-speed) var(--hf-ease),
+    transform var(--hf-speed) var(--hf-ease);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  accent-color: var(--hf-accent);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(229, 9, 20, 0.2);
+  outline-offset: 3px;
+}
+
+img {
+  image-rendering: auto;
+}
+
+
+/* 3. TOP HEADER
+   Preserve the existing logo and header contents. */
+
+header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-bottom: 1px solid var(--hf-border) !important;
+  box-shadow: 0 4px 22px rgba(20, 30, 50, 0.045) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* Preserve logo artwork, dimensions proportionally. */
+
+header img {
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* Brand text, if the existing markup contains it. */
+
+header h1,
+header h2 {
+  color: var(--hf-ink);
+  letter-spacing: -0.035em;
+}
+
+header p {
+  letter-spacing: 0.04em;
+}
+
+/* Header navigation container. */
+
+header nav {
+  gap: 5px;
+  border: 1px solid #e5e9f0;
+  border-radius: 18px;
+  background: #f1f4f8;
+  padding: 5px;
+}
+
+/* Individual navigation items. */
+
+header nav button {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #555c67;
+  font-weight: 700;
+  transition:
+    background-color var(--hf-speed) var(--hf-ease),
+    color var(--hf-speed) var(--hf-ease),
+    box-shadow var(--hf-speed) var(--hf-ease),
+    transform var(--hf-speed) var(--hf-ease);
+}
+
+header nav button:hover {
+  background: #ffffff;
+  color: var(--hf-ink);
+  transform: translateY(-1px);
+}
+
+/* Active navigation button using existing Tailwind classes. */
+
+header nav button[class*="bg-red-600"],
+header nav button[class*="bg-red-500"],
+header nav button[aria-current="page"] {
+  background: var(--hf-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--hf-accent) !important;
+  box-shadow: var(--hf-shadow-red) !important;
+}
+
+header nav button[class*="bg-red-600"]:hover,
+header nav button[class*="bg-red-500"]:hover {
+  background: var(--hf-accent-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Header sync/status badges. */
+
+header [class*="rounded-full"][class*="green"] {
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.08);
+}
+
+
+/* 4. PAGE WORKSPACE */
+
+main {
+  min-width: 0;
+  animation: hf-page-enter 420ms var(--hf-ease) both;
+}
+
+/* Main titles. */
+
+main h1 {
+  color: var(--hf-ink);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+main h2 {
+  color: var(--hf-ink);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+main h3 {
+  color: var(--hf-text);
+  font-weight: 700;
+}
+
+main p {
+  line-height: 1.6;
+}
+
+/* Improve text contrast without changing content. */
+
+main label {
+  color: #505662;
+  font-weight: 600;
+}
+
+
+/* 5. LEFT QUICK-FILTER SIDEBAR
+   Styles existing sidebar/aside elements; does not create new ones. */
+
+aside {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: var(--hf-border) !important;
+}
+
+/* Navigation-like buttons in an aside. */
+
+aside button {
+  border-radius: 12px;
+  font-weight: 650;
+  transition:
+    background-color var(--hf-speed) var(--hf-ease),
+    color var(--hf-speed) var(--hf-ease),
+    box-shadow var(--hf-speed) var(--hf-ease),
+    transform var(--hf-speed) var(--hf-ease);
+}
+
+aside button:hover {
+  background-color: #f1f4f8;
+  transform: translateX(2px);
+}
+
+/* Selected quick filter. */
+
+aside button[class*="bg-red-600"],
+aside button[class*="bg-red-500"],
+aside button[aria-pressed="true"] {
+  background: var(--hf-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.16);
+}
+
+aside button[class*="bg-red-600"]:hover,
+aside button[class*="bg-red-500"]:hover {
+  background: var(--hf-accent-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar input. */
+
+aside input:not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  border: 1px solid var(--hf-border);
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 11px 14px;
+}
+
+aside input:focus {
+  background: #ffffff;
+  border-color: var(--hf-accent);
+  box-shadow: 0 0 0 4px var(--hf-accent-glow);
+}
+
+
+/* 6. SEARCH AND FILTER PANELS
+   Supports common existing white Tailwind panels. */
+
+main > div[class*="bg-white"],
+main section[class*="bg-white"] {
+  border: 1px solid rgba(220, 227, 237, 0.95);
+  border-radius: var(--hf-radius-xl);
+  box-shadow: var(--hf-shadow-md);
+  transition:
+    box-shadow 250ms var(--hf-ease),
+    border-color 250ms var(--hf-ease);
+}
+
+/* Filter/search panel controls. */
+
+main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+main select,
+main textarea {
+  border-color: var(--hf-border-strong);
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--hf-text);
+  box-shadow: none;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+main select {
+  min-height: 44px;
+}
+
+main textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+  color: #9298a3;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):hover,
+main select:hover,
+main textarea:hover {
+  border-color: #aeb8c8;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):focus,
+main select:focus,
+main textarea:focus {
+  border-color: var(--hf-accent);
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.08);
+  outline: none;
+}
+
+
+/* 7. BUTTONS */
+
+main button {
+  font-weight: 650;
+}
+
+/* Existing red Tailwind buttons. */
+
+main button[class*="bg-red-600"],
+main button[class*="bg-red-500"] {
+  background-color: var(--hf-accent) !important;
+  border-color: var(--hf-accent) !important;
+  color: #ffffff !important;
+  border-radius: 12px;
+  box-shadow: var(--hf-shadow-red);
+}
+
+main button[class*="bg-red-600"]:hover:not(:disabled),
+main button[class*="bg-red-500"]:hover:not(:disabled) {
+  background-color: var(--hf-accent-dark) !important;
+  border-color: var(--hf-accent-dark) !important;
+  box-shadow: 0 11px 24px rgba(229, 9, 20, 0.22);
+  transform: translateY(-1px);
+}
+
+main button:not(:disabled):active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Neutral buttons. */
+
+main button[class*="bg-white"],
+main button[class*="bg-gray-50"],
+main button[class*="bg-slate-50"] {
+  border-color: var(--hf-border-strong);
+  border-radius: 11px;
+}
+
+main button[class*="bg-white"]:hover:not(:disabled),
+main button[class*="bg-gray-50"]:hover:not(:disabled),
+main button[class*="bg-slate-50"]:hover:not(:disabled) {
+  background-color: #f5f7fa;
+  border-color: #b7c1d0;
+}
+
+
+/* 8. DIRECTORY TABLE */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--hf-text);
+}
+
+thead th {
+  background: #f0f3f8 !important;
+  color: #555c67 !important;
+  border-bottom: 1px solid var(--hf-border);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+thead th:first-child {
+  border-top-left-radius: 16px;
+}
+
+thead th:last-child {
+  border-top-right-radius: 16px;
+}
+
+tbody tr {
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+tbody td {
+  border-bottom-color: #edf0f5;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Member ID and important table values. */
+
+tbody td:first-child {
+  color: var(--hf-accent);
+  font-weight: 750;
+}
+
+/* Table action buttons. */
+
+tbody td button {
+  border-radius: 10px;
+}
+
+tbody td button[class*="bg-black"],
+tbody td button[class*="bg-gray-900"],
+tbody td button[class*="bg-neutral-900"] {
+  background: #191919 !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+}
+
+tbody td button[class*="bg-black"]:hover,
+tbody td button[class*="bg-gray-900"]:hover,
+tbody td button[class*="bg-neutral-900"]:hover {
+  background: var(--hf-accent) !important;
+  transform: translateY(-1px);
+}
+
+/* Allow tables to scroll on narrow screens. */
+
+main div:has(> table) {
+  max-width: 100%;
+}
+
+main table {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 9. DASHBOARD CARDS */
+
+.dashboard-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-lg);
+  background: #ffffff;
+  padding: 22px;
+  box-shadow: var(--hf-shadow-md);
+  transition:
+    transform 260ms var(--hf-ease),
+    box-shadow 260ms var(--hf-ease),
+    border-color 260ms var(--hf-ease);
+}
+
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8),
+    transparent 60%
+  );
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 9, 20, 0.22);
+  box-shadow: var(--hf-shadow-lg);
+}
+
+/* Optional classes for future dashboard elements. */
+
+.hf-stat-value {
+  color: var(--hf-ink);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.hf-stat-label {
+  color: var(--hf-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hf-panel {
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-lg);
+  background: var(--hf-panel);
+  box-shadow: var(--hf-shadow-md);
+}
+
+
+/* 10. STATUS BADGES
+   These optional classes can be used on existing status labels. */
+
+.hf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hf-status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.hf-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.hf-status-expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.hf-status-neutral {
+  background: #eef2f7;
+  color: #4b5563;
+}
+
+
+/* 11. OPTIONAL UTILITY CLASSES */
+
+.hf-fade-in {
+  animation: hf-content-enter 400ms var(--hf-ease) both;
+}
+
+.hf-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hf-brand img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.hf-brand-name {
+  color: var(--hf-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.hf-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-lg);
+  background: #ffffff;
+  box-shadow: var(--hf-shadow-md);
+  -webkit-overflow-scrolling: touch;
+}
+
+.hf-table-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.hf-table-action:hover {
+  background: var(--hf-accent-soft);
+  color: var(--hf-accent-dark);
+}
+
+
+/* 12. ANIMATIONS */
+
+@keyframes hf-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hf-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hf-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hf-dropdown {
+  transform-origin: top center;
+  animation: hf-dropdown-enter 180ms var(--hf-ease) both;
+}
+
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 1024px) {
+  header nav {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  header nav button {
+    padding-inline: 10px;
+    font-size: 0.8rem;
+  }
+
+  .dashboard-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding-inline: 12px;
+  }
+
+  header nav {
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  header nav button {
+    flex-shrink: 0;
+  }
+
+  main {
+    padding: 16px !important;
+  }
+
+  aside {
+    max-width: 100%;
+  }
+
+  .dashboard-card {
+    padding: 16px;
+    border-radius: var(--hf-radius-md);
+  }
+
+  table {
+    min-width: 680px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 12px !important;
+  }
+
+  main h1 {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-card {
+    padding: 14px;
+  }
+
+  header nav {
+    border-radius: 12px;
+  }
+}
+
+
+/* 14. REDUCED-MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* Additional responsive safeguards */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+header,
+section,
+aside {
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  header nav {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  main > div,
+  main section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Keep wide data tables usable on small screens. */
+  main div:has(> table) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 680px;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 12px !important;
+  }
+
+  main h1 {
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  main button {
+    min-height: 40px;
+  }
+}
+/* =========================================
+   LOGIN PAGE - GLOBAL STYLE PROTECTION
+   Keeps dashboard styling unchanged
+========================================= */
+
+body.hf-login-route header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 28px 4%;
+}
+
+body.hf-login-route main {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 110px 20px 55px !important;
+  animation: none !important;
+}
+
+body.hf-login-route main h1 {
+  font-weight: 900;
+}
+
+body.hf-login-route main button {
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  body.hf-login-route main {
+    padding: 115px 18px 55px !important;
+  }
+}
